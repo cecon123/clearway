@@ -45,12 +45,15 @@ export function PayeesView({ snapshot, walletAddress, onRefresh }: PayeesViewPro
     setChecking(true);
     try {
       const client = getPublicClient(deployment);
-      const [matched, registeredWallet, active] = await client.readContract({
+      const [registeredWallet, active] = await client.readContract({
         address: deployment.registry,
         abi: CLEARWAY_REGISTRY_ABI,
-        functionName: "verifyPayee",
-        args: [checkHandle.trim(), checkWallet.trim() as Address],
+        functionName: "resolvePayee",
+        args: [checkHandle.trim()],
       });
+      const matched =
+        active &&
+        registeredWallet.toLowerCase() === checkWallet.trim().toLowerCase();
       setCheckResult({ matched, registeredWallet, active });
     } catch (err) {
       setStatus(err instanceof Error ? err.message : String(err));
@@ -180,7 +183,7 @@ export function PayeesView({ snapshot, walletAddress, onRefresh }: PayeesViewPro
             type="button"
             onClick={() => {
               setCheckHandle(payees[0]?.handle ?? "acme.cloud");
-              setCheckWallet("0xDEAd00000000000000000000000000000000bEEF");
+              setCheckWallet("0xdead00000000000000000000000000000000beef");
             }}
             className="text-[11px] font-medium text-[#BE123C] hover:underline"
           >
@@ -226,7 +229,7 @@ export function PayeesView({ snapshot, walletAddress, onRefresh }: PayeesViewPro
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Directory */}
-        <section className="overflow-hidden rounded-xl border border-[#E2E6EC] bg-white lg:col-span-8">
+        <section className="min-w-0 overflow-hidden rounded-xl border border-[#E2E6EC] bg-white lg:col-span-8">
           <div className="border-b border-[#E2E6EC] px-5 py-3.5">
             <h2 className="text-sm font-semibold text-[#0F172A]">
               Registered Payees ({payees.length})

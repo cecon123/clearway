@@ -40,7 +40,7 @@ export interface SessionPolicyData {
   strictAllowlist: boolean;
   active: boolean;
   totalSpent: bigint;
-  txCount: bigint;
+  txCount: number;
   allowlist: Address[];
 }
 
@@ -59,8 +59,9 @@ export interface PayeeRecordData {
   handle: string;
   wallet: Address;
   category: string;
-  active: boolean;
+  registrar: Address;
   verifiedAt: bigint;
+  active: boolean;
 }
 
 export interface TreasurySnapshot {

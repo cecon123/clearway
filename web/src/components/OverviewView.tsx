@@ -177,7 +177,7 @@ export function OverviewView({
       {/* Main Split: Sessions + Immutable Ledger */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Active Agent Sessions */}
-        <section className="space-y-3 lg:col-span-5">
+        <section className="min-w-0 space-y-3 lg:col-span-5">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold tracking-tight text-[#0F172A]">
               Scoped Agent Policies
@@ -282,12 +282,12 @@ export function OverviewView({
         </section>
 
         {/* Settlement Ledger + Invoice Idempotency Verifier */}
-        <section className="space-y-4 lg:col-span-7">
-          <div className="flex items-center justify-between">
+        <section className="min-w-0 space-y-4 lg:col-span-7">
+          <div className="flex items-center justify-between gap-2">
             <h2 className="text-sm font-semibold tracking-tight text-[#0F172A]">
               Immutable Settlement Ledger
             </h2>
-            <span className="font-mono text-[11px] text-[#64748B]">
+            <span className="hidden font-mono text-[11px] text-[#64748B] sm:inline">
               Direct on-chain state (0 eth_getLogs)
             </span>
           </div>
@@ -296,12 +296,12 @@ export function OverviewView({
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#E2E6EC] bg-[#F8FAFC] text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
-                    <th className="px-4 py-3">Invoice</th>
-                    <th className="px-4 py-3">Verified Payee</th>
-                    <th className="px-4 py-3">Session</th>
-                    <th className="px-4 py-3 text-right">Amount</th>
-                    <th className="px-4 py-3 text-right">Settled</th>
+                  <tr className="border-b border-[#E2E6EC] bg-[#F8FAFC] text-[10px] font-semibold uppercase tracking-wider text-[#64748B]">
+                    <th className="px-3 py-2.5">Invoice</th>
+                    <th className="px-3 py-2.5">Payee</th>
+                    <th className="px-3 py-2.5">Session</th>
+                    <th className="px-3 py-2.5 text-right whitespace-nowrap">Amount</th>
+                    <th className="px-3 py-2.5 text-right whitespace-nowrap">Settled</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#F1F5F9]">
@@ -317,15 +317,15 @@ export function OverviewView({
                       const sess = sessionById.get(r.sessionId.toString());
                       return (
                         <tr key={r.id.toString()} className="hover:bg-[#F8FAFC]">
-                          <td className="px-4 py-3 align-top">
-                            <div className="font-mono font-semibold text-[#0F172A]">
+                          <td className="px-3 py-3 align-top">
+                            <div className="font-mono font-semibold text-[#0F172A] whitespace-nowrap">
                               {r.invoiceRef || `REC-${r.id.toString()}`}
                             </div>
-                            <div className="mt-0.5 max-w-[190px] truncate text-[11px] text-[#64748B]">
+                            <div className="mt-0.5 max-w-[155px] truncate text-[11px] text-[#64748B]">
                               {r.memo}
                             </div>
                           </td>
-                          <td className="px-4 py-3 align-top">
+                          <td className="px-3 py-3 align-top whitespace-nowrap">
                             <div className="font-medium text-[#0F172A]">
                               {payee ? payee.handle : shortAddress(r.payee)}
                             </div>
@@ -338,16 +338,16 @@ export function OverviewView({
                               {shortAddress(r.payee)}
                             </a>
                           </td>
-                          <td className="px-4 py-3 align-top">
-                            <div className="text-[#0F172A]">#{r.sessionId.toString()}</div>
-                            <div className="max-w-[130px] truncate text-[11px] text-[#64748B]">
+                          <td className="px-3 py-3 align-top">
+                            <div className="font-medium text-[#0F172A]">#{r.sessionId.toString()}</div>
+                            <div className="max-w-[100px] truncate text-[11px] text-[#64748B]">
                               {sess?.label ?? "Agent"}
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-right align-top font-mono font-semibold text-[#0F172A] tabular-nums">
+                          <td className="px-3 py-3 text-right align-top font-mono font-semibold text-[#0F172A] tabular-nums whitespace-nowrap">
                             {formatTusd8(r.amount)} <span className="font-normal text-[#64748B]">tUSD8</span>
                           </td>
-                          <td className="px-4 py-3 text-right align-top font-mono text-[11px] text-[#64748B] tabular-nums">
+                          <td className="px-3 py-3 text-right align-top font-mono text-[11px] text-[#64748B] tabular-nums whitespace-nowrap">
                             {formatTimestamp(r.timestamp)}
                           </td>
                         </tr>

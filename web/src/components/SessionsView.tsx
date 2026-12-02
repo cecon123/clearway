@@ -198,7 +198,7 @@ export function SessionsView({ snapshot, walletAddress, onRefresh }: SessionsVie
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Existing Sessions */}
-        <section className="space-y-3 lg:col-span-7">
+        <section className="min-w-0 space-y-3 lg:col-span-7">
           <h2 className="text-sm font-semibold text-[#0F172A]">
             Registered Agent Sessions ({sessions.length})
           </h2>

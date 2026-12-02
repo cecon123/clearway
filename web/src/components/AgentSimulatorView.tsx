@@ -26,7 +26,7 @@ import {
   shortAddress,
 } from "../lib/format";
 
-const ATTACKER_ADDRESS: Address = "0xDEAd00000000000000000000000000000000bEEF";
+const ATTACKER_ADDRESS: Address = "0xdead00000000000000000000000000000000beef";
 
 interface AgentSimulatorViewProps {
   snapshot: TreasurySnapshot;
@@ -83,7 +83,7 @@ export function AgentSimulatorView({
         : selectedSession) || sessions[0];
     if (!sess) return;
 
-    const targetPayee = (override?.payee ?? payeeAddress.trim()) as Address;
+    const targetPayee = (override?.payee ?? payeeAddress.trim()).toLowerCase() as Address;
     const amtStr = override?.amountStr ?? amountInput;
     const inv = override?.inv ?? invoiceRef;
     const memoVal = override?.memoText ?? memo;
@@ -339,7 +339,7 @@ export function AgentSimulatorView({
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Interactive Payload Builder */}
-        <section className="rounded-xl border border-[#E2E6EC] bg-white p-5 lg:col-span-6">
+        <section className="min-w-0 rounded-xl border border-[#E2E6EC] bg-white p-5 lg:col-span-6">
           <h2 className="text-sm font-semibold text-[#0F172A]">Agent Payment Parameters</h2>
           <div className="mt-4 space-y-3.5">
             <div>
@@ -463,7 +463,7 @@ export function AgentSimulatorView({
         </section>
 
         {/* Live EVM Verdict + CLI Fallback */}
-        <section className="space-y-4 lg:col-span-6">
+        <section className="min-w-0 space-y-4 lg:col-span-6">
           <div className="rounded-xl border border-[#E2E6EC] bg-white p-5">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold text-[#0F172A]">Aevum EVM Policy Verdict</h2>
