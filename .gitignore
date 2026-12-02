@@ -1,0 +1,11 @@
+node_modules/
+web/dist/
+web/.vite/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+*.log
+.DS_Store
+.env
+.env.local
+*.key
